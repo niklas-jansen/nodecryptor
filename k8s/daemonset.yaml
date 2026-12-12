@@ -18,7 +18,7 @@ spec:
       hostNetwork: true
       containers:
         - name: nodecryptor
-          image: ghcr.io/niklasbeierl/nodecryptor:latest
+          image: ghcr.io/niklas-jansen/nodecryptor:latest
           imagePullPolicy: Always
           securityContext:
             capabilities:

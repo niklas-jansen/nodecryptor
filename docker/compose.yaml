@@ -1,6 +1,6 @@
 services:
   nodecryptor: &base
-    image: ghcr.io/niklasbeierl/nodecryptor:latest
+    image: ghcr.io/niklas-jansen/nodecryptor:latest
     build:
       context: ..
       dockerfile: docker/Dockerfile
@@ -15,7 +15,7 @@ services:
   dev: &dev
     <<: *base
     container_name: nodecryptor-dev
-    image: ghcr.io/niklasbeierl/nodecryptor:local
+    image: ghcr.io/niklas-jansen/nodecryptor:local
     build:
       context: ..
       dockerfile: docker/Dockerfile

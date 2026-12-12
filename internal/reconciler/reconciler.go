@@ -381,18 +381,18 @@ func (r *Reconciler) setup() {
 		r.log.Error(err, "failed to add route", "route", route)
 	}
 
-	var rule *netlink.Rule
-	var rules []*netlink.Rule
-
 	// ip rule add fwmark 0xe00 lookup main priority 0
-	rule = netlink.NewRule()
-	rule.Mark = ciliumDefaults.MagicMarkEncrypt
-	rule.Table = unix.RT_TABLE_MAIN
-	rule.Priority = 0
-	rules = append(rules, rule)
+	// Needed on every node type: without it, the encrypted packets of cilium_wg0 match
+	// the rules for remote node IPs and loop back into cilium_wg0.
+	markRule := netlink.NewRule()
+	markRule.Mark = ciliumDefaults.MagicMarkEncrypt
+	markRule.Table = unix.RT_TABLE_MAIN
+	markRule.Priority = 0
+	_ = r.ensureRule(markRule)
 
+	var rules []*netlink.Rule
 	for _, portRange := range r.options.ControlPlaneExemptPorts {
-		rule = netlink.NewRule()
+		rule := netlink.NewRule()
 		// Comes from localhost on an exempt range
 		rule.Sport = &portRange
 		rule.IifName = "lo"

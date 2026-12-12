@@ -98,7 +98,7 @@ func parsePort(s string) (uint16, error) {
 		return 0, err
 	}
 	if port < MinPort || port > MaxPort {
-		return 0, fmt.Errorf("port %d out of range (%-%)", port, MinPort, MaxPort)
+		return 0, fmt.Errorf("port %d out of range (%d-%d)", port, MinPort, MaxPort)
 	}
 	return uint16(port), nil
 }
